@@ -231,7 +231,7 @@ html_doc = f"""<!DOCTYPE html>
     <table class="meta-table">
       <tr><th>Alumno / Usuario</th><td><code>2asird</code></td></tr>
       <tr><th>Fecha de realización</th><td>15 de diciembre de 2026</td></tr>
-      <tr><th>Entorno virtualizado</th><td>2 máquinas virtuales reales en <b>VirtualBox</b> (Debian 12 Bookworm, OpenVPN <code>2.6.14</code>): VM cliente <code>t1-pc-2asird</code> (<code>10.100.0.10</code>, con escritorio X11/Openbox, <code>xfce4-terminal</code> y <b>Mozilla Firefox ESR</b>) y VM servidor <code>t1-instancia-a</code> (<code>10.100.0.50</code>, con Easy-RSA PKI y servidor OpenVPN propio).</td></tr>
+      <tr><th>Entorno virtualizado</th><td>2 máquinas virtuales reales en <b>VirtualBox</b> (Debian 12 Bookworm, OpenVPN <code>2.6.14</code>): VM cliente <code>t1-PC213</code> (<code>10.100.0.10</code>, con escritorio X11/Openbox, <code>xfce4-terminal</code> y <b>Mozilla Firefox ESR</b>) y VM servidor <code>t1-instancia-a</code> (<code>10.100.0.50</code>, con Easy-RSA PKI y servidor OpenVPN propio).</td></tr>
       <tr><th>Perfiles VPNBook</th><td><code>vpnbook-openvpn-ca149.zip</code> (<code>tcp80</code>, <code>tcp443</code>, <code>udp53</code>, <code>udp25000</code>) → Servidor real en Beauharnois, Quebec, Canadá (<code>144.217.253.149</code>).</td></tr>
     </table>
 
@@ -281,7 +281,7 @@ html_doc = f"""<!DOCTYPE html>
 <h2>1. Introducción, Instalación y Anatomía de los Archivos <code>.ovpn</code></h2>
 
 <h3>1.1 Instalación de OpenVPN y verificación de versión</h3>
-<p>En la máquina virtual cliente <code>t1-pc-2asird</code> (Debian 12 Bookworm) se actualizan los repositorios (<code>sudo apt update</code>) y se instala OpenVPN (<code>sudo apt install openvpn -y</code>). La verificación con <code>sudo openvpn --version</code> confirma la versión <code>OpenVPN 2.6.14</code> compilada con <code>OpenSSL 3.0.22</code>, soporte <code>AEAD</code> (cifrado autenticado como AES-256-GCM), <code>DCO</code> (<i>Data Channel Offload</i>) y <code>LZO/LZ4</code>.</p>
+<p>En la máquina virtual cliente <code>t1-PC213</code> (Debian 12 Bookworm) se actualizan los repositorios (<code>sudo apt update</code>) y se instala OpenVPN (<code>sudo apt install openvpn -y</code>). La verificación con <code>sudo openvpn --version</code> confirma la versión <code>OpenVPN 2.6.14</code> compilada con <code>OpenSSL 3.0.22</code>, soporte <code>AEAD</code> (cifrado autenticado como AES-256-GCM), <code>DCO</code> (<i>Data Channel Offload</i>) y <code>LZO/LZ4</code>.</p>
 <p>El paquete descargado <code>vpnbook-openvpn-ca149.zip</code> se descomprime en <code>~/Descargas/vpnbook-openvpn-ca149</code>, obteniendo cuatro perfiles equivalentes que únicamente varían en el protocolo y puerto de transporte (<code>tcp80</code>, <code>tcp443</code>, <code>udp53</code> y <code>udp25000</code>).</p>
 {img("cap01_instalacion_ovpn.png", "Captura 01 — Verificación de OpenVPN 2.6.14 en la VM Debian, contenido de ~/Descargas/vpnbook-openvpn-ca149 y primeras 18 líneas de vpnbook-ca149-tcp80.ovpn.")}
 
@@ -449,7 +449,7 @@ sudo openvpn --genkey secret /etc/openvpn/server/ta.key   # clave tls-crypt anti
 sudo sysctl -w net.ipv4.ip_forward=1
 sudo systemctl enable --now openvpn-server@server</pre>
 {img("cap10a_ej18_pki_serverconf.png", "Captura 10a (Ej. 18) — Certificados X.509 generados con Easy-RSA, contenido íntegro de /etc/openvpn/server/server.conf y net.ipv4.ip_forward = 1.")}
-{img("cap10_ej18_servidor_openvpn.png", "Captura 10b (Ej. 18) — Servicio openvpn-server@server activo en t1-instancia-a (tun0: 10.8.0.1) y conexión exitosa desde pc-2asird (tun0: 10.8.0.6) con ping 0 % pérdida.")}
+{img("cap10_ej18_servidor_openvpn.png", "Captura 10b (Ej. 18) — Servicio openvpn-server@server activo en t1-instancia-a (tun0: 10.8.0.1) y conexión exitosa desde PC213 (tun0: 10.8.0.6) con ping 0 % pérdida.")}
 
 <h3 class="pb">6.2 Ejercicio 19 — Comparativa técnica detallada: OpenVPN vs WireGuard</h3>
 <table class="std">

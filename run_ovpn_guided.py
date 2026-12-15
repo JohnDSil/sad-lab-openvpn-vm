@@ -2,8 +2,8 @@
 import time
 from ovpn_capture import vssh, capture_terminal_real
 
-P_PC = r'\e[1;32m2asird@pc-2asird\e[0m:\e[1;34m~/Descargas/vpnbook-openvpn-ca149\e[0m$ '
-P_HOME = r'\e[1;32m2asird@pc-2asird\e[0m:\e[1;34m~\e[0m$ '
+P_PC = r'\e[1;32m2asird@PC213\e[0m:\e[1;34m~/Descargas/vpnbook-openvpn-ca149\e[0m$ '
+P_HOME = r'\e[1;32m2asird@PC213\e[0m:\e[1;34m~\e[0m$ '
 
 # Asegurar que no hay OpenVPN previo y guardar IP pública real SIN VPN
 vssh("pc", "sudo bash -c 'pkill -9 -x openvpn 2>/dev/null || true; sleep 0.5; ip link delete tun3 2>/dev/null || true'")
@@ -24,7 +24,7 @@ echo
 printf "{P_PC}head -n 18 vpnbook-ca149-tcp80.ovpn\\n"
 head -n 18 vpnbook-ca149-tcp80.ovpn
 """
-capture_terminal_real("2asird@pc-2asird: Instalacion OpenVPN y anatomia .ovpn", script_01, "cap01_instalacion_ovpn.png")
+capture_terminal_real("2asird@PC213: Instalacion OpenVPN y anatomia .ovpn", script_01, "cap01_instalacion_ovpn.png")
 
 # Conectar a VPNBook (en background escribiendo log a /tmp/ovpn_manual.log)
 # Ojo: quitamos comp-lzo SOLO tras capturar los warnings iniciales en cap02, o primero lanzamos el original tal cual
@@ -53,7 +53,7 @@ echo "Enter Auth Username: vpnbook"
 echo "Enter Auth Password: ********"
 grep -E "OpenVPN|WARNING|TCP connection|Control Channel|Peer Connection|TUN/TAP|net_addr_ptp|Data Channel|net_route_v4_add|Initialization Sequence" /tmp/ovpn_manual.log | tail -n 24
 """
-capture_terminal_real("2asird@pc-2asird: Conexion OpenVPN VPNBook CA149", script_02, "cap02_conexion_log.png")
+capture_terminal_real("2asird@PC213: Conexion OpenVPN VPNBook CA149", script_02, "cap02_conexion_log.png")
 
 # Cap 03: Verificar interfaz TUN (ip a) y tabla de rutas (ip route)
 script_03 = f"""#!/usr/bin/env bash
@@ -63,7 +63,7 @@ echo
 printf "{P_HOME}ip route\\n"
 ip route
 """
-capture_terminal_real("2asird@pc-2asird: Interfaz tun3 y tabla de rutas", script_03, "cap03_tun3_rutas.png")
+capture_terminal_real("2asird@PC213: Interfaz tun3 y tabla de rutas", script_03, "cap03_tun3_rutas.png")
 
 # Reconectar con compress migrate + allow-compression no para tráfico limpio sin error Bad LZO
 vssh("pc", """sudo bash -c '
@@ -99,7 +99,7 @@ echo
 printf "{P_HOME}curl -s ipinfo.io | grep -E 'ip|city|region|country|org'\\n"
 curl -s -m 10 ipinfo.io | grep -E 'ip|city|region|country|org' | head -n 6
 """
-capture_terminal_real("2asird@pc-2asird: Verificacion de IP publica y geolocalizacion", script_04, "cap04_ip_publica_geo.png")
+capture_terminal_real("2asird@PC213: Verificacion de IP publica y geolocalizacion", script_04, "cap04_ip_publica_geo.png")
 
 # Obtener IP del peer/gateway del túnel tun3
 gw_tun, _ = vssh("pc", "ip a show tun3 | awk '/peer/ {print $4}' | cut -d/ -f1", check=True)
@@ -115,6 +115,6 @@ echo
 printf "{P_HOME}dig @8.8.8.8 google.com +short\\n"
 dig @8.8.8.8 google.com +noall +answer +stats | head -n 8
 """
-capture_terminal_real("2asird@pc-2asird: Pruebas de conectividad y DNS por el tunel", script_05, "cap05_conectividad_dns.png")
+capture_terminal_real("2asird@PC213: Pruebas de conectividad y DNS por el tunel", script_05, "cap05_conectividad_dns.png")
 
 print("PRACTICA GUIADA COMPLETADA OK")

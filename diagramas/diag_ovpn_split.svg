@@ -28,7 +28,7 @@
   <text x="18" y="28" class="t">Ejercicio 17 — Split-Tunneling selectivo (route-nopull + route 1.1.1.1 255.255.255.255)</text>
 
   <rect x="20" y="54" width="235" height="158" class="b-pc"/>
-  <text x="32" y="78" class="t">VM Cliente (t1-pc-2asird)</text>
+  <text x="32" y="78" class="t">VM Cliente (t1-PC213)</text>
   <text x="32" y="98" class="s">route-nopull (sin /1)</text>
   <rect x="32" y="110" width="210" height="40" fill="#dcfce7" stroke="#16a34a" rx="5"/>
   <text x="40" y="134" class="s">1.1.1.1/32 -> dev tun3</text>

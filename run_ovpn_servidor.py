@@ -3,7 +3,7 @@ import time
 from ovpn_capture import vssh, capture_terminal_real
 
 P_SRV = r'\e[1;32mubuntu@ssh-tunel-2asird\e[0m:\e[1;34m~\e[0m$ '
-P_PC  = r'\e[1;32m2asird@pc-2asird\e[0m:\e[1;34m~\e[0m$ '
+P_PC  = r'\e[1;32m2asird@PC213\e[0m:\e[1;34m~\e[0m$ '
 
 # ============================================================
 # EJERCICIOS 18 y 20: Servidor OpenVPN propio en instancia_a + Logs
@@ -130,7 +130,7 @@ printf "{P_PC}ip a show tun0 && ping -c 3 10.8.0.1\\n"
 ip a show tun0 | head -n 4
 ping -c 3 10.8.0.1
 """
-capture_terminal_real("2asird@pc-2asird: Ejercicio 18 (Servidor OpenVPN propio + tun0 10.8.0.0/24)", script_10, "cap10_ej18_servidor_openvpn.png")
+capture_terminal_real("2asird@PC213: Ejercicio 18 (Servidor OpenVPN propio + tun0 10.8.0.0/24)", script_10, "cap10_ej18_servidor_openvpn.png")
 
 # Cap 11: Ejercicio 20 (Análisis de logs y estadísticas del servidor OpenVPN)
 script_11 = f"""#!/usr/bin/env bash
@@ -144,7 +144,7 @@ cat <<'EOF'
 {srv_stats}
 EOF
 """
-capture_terminal_real("2asird@pc-2asird: Ejercicio 20 (Analisis de logs y estadisticas del servidor)", script_11, "cap11_ej20_logs_servidor.png")
+capture_terminal_real("2asird@PC213: Ejercicio 20 (Analisis de logs y estadisticas del servidor)", script_11, "cap11_ej20_logs_servidor.png")
 
 # Limpieza de túnel cliente al terminar
 vssh("pc", "sudo bash -c 'pkill -9 -x openvpn 2>/dev/null || true; sleep 0.5; ip link delete tun0 2>/dev/null || true'")

@@ -36,7 +36,7 @@ svg_full = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" wid
   <text x="18" y="28" class="t">Arquitectura Full-Tunnel OpenVPN (redirect-gateway def1: 0.0.0.0/1 + 128.0.0.0/1)</text>
 
   <rect x="20" y="48" width="265" height="178" class="b-pc"/>
-  <text x="32" y="70" class="t">VM Cliente (t1-pc-2asird)</text>
+  <text x="32" y="70" class="t">VM Cliente (t1-PC213)</text>
   <text x="32" y="88" class="s">eth0: 10.0.2.15 (ISP ES: 80.31.44.195)</text>
   <rect x="32" y="100" width="240" height="44" fill="#dbeafe" stroke="#1d4ed8" rx="5"/>
   <text x="40" y="118" class="s">tun3 (Capa 3): 10.102.65.x</text>
@@ -76,7 +76,7 @@ svg_split = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 240" wi
   <text x="18" y="28" class="t">Ejercicio 17 — Split-Tunneling selectivo (route-nopull + route 1.1.1.1 255.255.255.255)</text>
 
   <rect x="20" y="54" width="235" height="158" class="b-pc"/>
-  <text x="32" y="78" class="t">VM Cliente (t1-pc-2asird)</text>
+  <text x="32" y="78" class="t">VM Cliente (t1-PC213)</text>
   <text x="32" y="98" class="s">route-nopull (sin /1)</text>
   <rect x="32" y="110" width="210" height="40" fill="#dcfce7" stroke="#16a34a" rx="5"/>
   <text x="40" y="134" class="s">1.1.1.1/32 -> dev tun3</text>
